@@ -3,40 +3,56 @@ return {
   branch = "v3.x",
   dependencies = {
     "nvim-lua/plenary.nvim",
-    "nvim-tree/nvim-web-devicons", -- 아이콘 표시용
+    "nvim-tree/nvim-web-devicons", -- 의존성은 유지하되 사용하지 않음
     "MunifTanjim/nui.nvim",
-    "folke/which-key.nvim",        -- which-key 의존성 추가
   },
   config = function()
-    local neotree = require("neo-tree")
-    local wk = require("which-key")
-
-    -- 단축키 등록 (v3 이상 권장 방식인 .add 사용)
-    wk.add({
-      { "<leader>v", "<cmd>Neotree float toggle<cr>", desc = "Show file explorer" },
-    })
-
-    neotree.setup({
-      close_if_last_window = true,
+    require("neo-tree").setup({
+      -- 1. 아이콘 컴포넌트 설정 초기화
       default_component_configs = {
-        name = {
-          trailing_slash = true,
-          use_git_status_colors = true,
-          highlight = "NeoTreeFileName",
+        icon = {
+          folder_closed = "▸",
+          folder_open = "▾",
+          folder_empty = "",
+          default = "",
+        },
+        git_status = {
+          symbols = {
+            added     = "[A]",
+            modified  = "[M]",
+            deleted   = "[D]",
+            renamed   = "[R]",
+            untracked = "[U]",
+            ignored   = "[I]",
+            unstaged  = "[!]",
+            staged    = "[S]",
+            conflict  = "[C]",
+          }
+        },
+      },
+      -- 2. 렌더러에서 'icon' 항목을 아예 제거 (핵심)
+      renderers = {
+        directory = {
+          { "indent" },
+          { "icon" }, -- 이 줄을 주석 처리하거나 삭제합니다.
+          { "name", use_git_status_colors = true },
+          { "diagnostics" },
+        },
+        file = {
+          { "indent" },
+          -- { "icon" }, -- 이 줄을 주석 처리하거나 삭제합니다.
+          { "name", use_git_status_colors = true },
+          { "diagnostics" },
+          { "git_status" },
         },
       },
       window = {
-        width = 50,
+        width = 40,
         mappings = {
           ["l"] = "open",
           ["h"] = "close_node",
         }
-      },
-      filesystem = {
-        follow_current_file = {
-          enabled = true
-        },
-      },
+      }
     })
   end
 }
