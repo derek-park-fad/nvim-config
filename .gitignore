@@ -1,0 +1,12 @@
+# Neovim 임시 파일
+*.swp
+*.swo
+undo/
+view/
+
+# 플러그인 관리자 캐시 및 로그 (lazy.nvim 사용 시)
+.repro/
+
+# 시스템 및 기타
+.DS_Store
+EOF
