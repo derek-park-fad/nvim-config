@@ -54,5 +54,18 @@ return {
         }
       }
     })
+
+    -- Neo-tree가 열리면 빈 버퍼([No Name])를 자동으로 삭제하는 자동화 명령
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "neo-tree",
+      callback = function()
+        -- 버퍼 번호가 1번이고 이름이 없는 버퍼라면 삭제
+        local bufnr = vim.fn.bufnr("#")
+        if bufnr > 0 and vim.fn.bufname(bufnr) == "" then
+          vim.cmd("bd " .. bufnr)
+        end
+      end,
+    })
+
   end
 }
