@@ -35,4 +35,16 @@ vim.opt.foldlevelstart = 99
 -- <leader> + s를 누르면 현재 설정 파일 즉시 적용
 vim.keymap.set('n', '<leader>s', ':source %<CR>', { desc = 'Reload config' })
 
+-- <C-g>를 누르면 현재 파일의 절대 경로를 출력합니다.
+vim.keymap.set('n', '<C-g>', function()
+    local path = vim.fn.expand('%:p')
+    if path == "" then
+        print("파일이 없는 버퍼입니다.")
+    else
+        print("Path: " .. path)
+        -- 클립보드에 경로 복사 (원치 않으면 아래 줄 삭제)
+        vim.fn.setreg('+', path)
+    end
+end, { desc = "Print and copy absolute file path" })
+
 -- }}}
