@@ -19,7 +19,6 @@ require("lazy").setup(("plugins"))
 -- General settings
 require "settings"
 vim.cmd[[color lunaperche]]
-vim.opt.clipboard = "unnamedplus"
 
 vim.keymap.set('n', '<leader>n', ':Neotree toggle<CR>', { desc = 'Neo-tree Toggle' })
 -- Ctags 설정: 현재 디렉토리부터 상위로 올라가며 'tags' 파일 검색
