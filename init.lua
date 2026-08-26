@@ -48,3 +48,23 @@ vim.keymap.set('n', '<C-g>', function()
 end, { desc = "Print and copy absolute file path" })
 
 -- }}}
+
+vim.opt.mouse = ""
+
+-- OSC52 방식 사용 (SSH 환경에서 동작):
+
+vim.opt.clipboard = 'unnamedplus'
+
+if vim.env.SSH_TTY then
+    vim.g.clipboard = {
+        name = 'OSC52',
+        copy = {
+            ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+            ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+        },
+        paste = {
+            ['+'] = require('vim.ui.clipboard.osc52').paste('+'),
+            ['*'] = require('vim.ui.clipboard.osc52').paste('*'),
+        },
+    }
+end
